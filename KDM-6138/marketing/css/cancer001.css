@@ -79,6 +79,18 @@
     .detail-table:first-child{margin-bottom:20px}
     .detail-table + .detail-table{margin-bottom:20px;}
     .w100{width:90px;}
+    .detail-table03{display:block;}
+    .detail-table03 colgroup{display:none;}
+    .detail-table03 tbody{display:block; width:100%;}
+    .detail-table03 tr{
+        display: flex;
+        padding: 20px 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;}
+    .detail-table03 tr > th,
+    .detail-table03 tr > td{display:block; width:100%; box-sizing:border-box;}
 }
 
 /*layout*/
@@ -182,7 +194,7 @@
 /*알아두실사항*/
 .coverage-info + .coverage-info{margin-top:24px;}
 .coverage-info h2,
-.coverage-info h3{font-size:16px;font-weight: 600;color:var(--black80);margin-bottom:16px;}
+.coverage-info h3{font-size:16px;font-weight: 600;color:var(--black80);margin-bottom:16px;line-height: 1.5}
 .coverage-info .list-dash li {color:var(--gray90);}
 
 /*font*/

@@ -207,6 +207,7 @@
     .form-open-bar .btn-cta-pri{width:100%;}
     .cancer-wrapper{padding-bottom:79px;} /* 고정 버튼에 내용이 가리지 않도록 */
     .dental-wrapper{padding-bottom:79px;} /* 고정 버튼에 내용이 가리지 않도록 */
+    .home-wrapper{padding-bottom:79px;} /* 고정 버튼에 내용이 가리지 않도록 */
 }
 @media (prefers-reduced-motion: reduce) {
     .modal-form{transition:none;}
