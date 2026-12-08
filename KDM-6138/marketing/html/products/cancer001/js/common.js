@@ -46,9 +46,9 @@ $(function () {
         var $this = $(this);
         var $panel = $("#" + $this.attr("aria-controls"));
 
-        //1. 클릭한 탭만 on (선택 탭만 Tab 키로 들어올 수 있게 tabindex 0, 나머지 -1)
-        $this.addClass("on").attr({ "aria-selected": "true", tabindex: "0" })
-            .siblings(".tab-item").removeClass("on").attr({ "aria-selected": "false", tabindex: "-1" });
+        //1. 클릭한 탭만 on (모든 탭에 Tab 키로 이동 가능, Enter/Space 로 선택)
+        $this.addClass("on").attr("aria-selected", "true")
+            .siblings(".tab-item").removeClass("on").attr("aria-selected", "false");
 
         //2. 같은 그룹의 패널만 숨기고, 연결된 패널 보이기 (바깥 탭 패널은 그대로)
         $panel.siblings(".tab-panel").removeClass("on").attr("hidden", "hidden");
@@ -69,9 +69,9 @@ $(function () {
         var $this = $(this);
         var $panel = $("#" + $this.attr("aria-controls"));
 
-        //1. 클릭한 탭만 선택 (선택 탭만 tabindex 0)
-        $this.addClass("on").attr({ "aria-selected": "true", tabindex: "0" })
-            .siblings("[role='tab']").removeClass("on").attr({ "aria-selected": "false", tabindex: "-1" });
+        //1. 클릭한 탭만 선택
+        $this.addClass("on").attr("aria-selected", "true")
+            .siblings("[role='tab']").removeClass("on").attr("aria-selected", "false");
 
         //2. 같은 그룹의 성별 패널만 숨기고, 연결된 패널 보이기
         $panel.siblings(".tab-panel").removeClass("on").attr("hidden", "hidden");

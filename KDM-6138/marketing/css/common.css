@@ -194,6 +194,19 @@
 .form-panel .close-btn{display:none;} /* PC : 닫기 버튼 숨김 */
 .form-open-bar{display:none;}
 
+/* ---------- PC 하단 고정 상담신청 바 (common.js 에서 500px 이상 스크롤 시 .on / 끝까지 내리면 심의필 아래·footer 위에 멈춤) ---------- */
+.form-open-bar-pc{display:none;}
+@media screen and (min-width:769px) {
+    .form-open-bar-pc.on{display:block;position:-webkit-sticky;position:sticky;bottom:0;z-index:90;background:var(--white);border-radius:40px 40px 0 0;box-shadow:0 -4px 12px rgba(0,0,0,.08);}
+    .form-open-bar-inner{display:flex;align-items:center;justify-content:space-between;max-width:1140px;height:84px;margin:0 auto;padding:12px 0 16px;box-sizing:border-box;}
+    .form-open-bar-inner .tit{display:flex;align-items:center;min-height:56px;padding-left:68px;font-size:16px;font-weight:700;color:var(--black90);/*background:url(../image/accident/ic_product.svg) no-repeat left center / 56px 56px;*/}
+    .form-open-bar-inner .btn-cta-pri{flex:none;width:auto;min-width:142px;height:48px;padding:0 20px;border-radius:12px;font-size:16px;font-weight:700;}
+    .accident-wrapper .btn-scroll-top{bottom:95px;} /* 고정 바 위 */
+}
+@media screen and (min-width:769px) and (max-width:1180px) {
+    .form-open-bar-inner{padding-left:40px;padding-right:40px;}
+}
+
 /* ---------- MOBILE FORM PANEL : 바텀시트 ---------- */
 @media screen and (max-width:768px) {
     /* .form-panel = 어두운 배경(modal-wrap 역할), .modal-form = 시트 */
@@ -208,6 +221,7 @@
     .cancer-wrapper{padding-bottom:79px;} /* 고정 버튼에 내용이 가리지 않도록 */
     .dental-wrapper{padding-bottom:79px;} /* 고정 버튼에 내용이 가리지 않도록 */
     .home-wrapper{padding-bottom:79px;} /* 고정 버튼에 내용이 가리지 않도록 */
+    .accident-wrapper{padding-bottom:79px;} /* 고정 버튼에 내용이 가리지 않도록 */
 }
 @media (prefers-reduced-motion: reduce) {
     .modal-form{transition:none;}

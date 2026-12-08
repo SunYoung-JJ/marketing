@@ -276,7 +276,7 @@
 
 .tab-housing-cal button{min-width:57px;padding:8px 16px;color:var(--black80);font-size:14px;font-weight:500;border-radius:4px;flex:1}
 .tab-housing-cal button[aria-selected="true"],
-.tab-housing-cal button[aria-pressed="true"]{border-color:#00C1D7;background:#00C1D7;color:#fff;font-weight:700;}d
+.tab-housing-cal button[aria-pressed="true"]{border-color:#00C1D7;background:#00C1D7;color:#fff;font-weight:700;}
 
 
 .tab-age{display:none;}   /* PC는 30·40·50세를 표로 모두 보여줌 */
@@ -457,155 +457,32 @@
 }
 
 /*---------- 탭 (아파트 / 연립 / 단독주택) ---------- */
-.cal-wrap .type-tab {
-    display: flex;
-    padding: 4px;
-    background: #f2f4f6;
-    border-radius: 10px;
-}
-.cal-wrap .type-tab button {
-    flex: 1;
-    height: 36px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    font-size: 14px;
-    color: #333;
-    cursor: pointer;
-    transition: background-color .2s, color .2s, box-shadow .2s;
-}
-.cal-wrap .type-tab button.is-active {
-    background: #fff;
-    color: #00a5b5;
-    font-weight: 600;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
-}
-
+.cal-wrap .type-tab {display: flex; padding: 4px;background: #f2f4f6; border-radius: 10px;}
+.cal-wrap .type-tab button {flex: 1;height: 36px; border: 0;border-radius: 8px;background: transparent;font-size: 14px; color: var(--black80);cursor: pointer; transition: background-color .2s, color .2s, box-shadow .2s;}
+.cal-wrap .type-tab button.is-active {background: #fff;color: #00a5b5;font-weight: 600;box-shadow: 0 1px 4px rgba(0, 0, 0, .12);}
 /* ---------- 보험료 카드 ---------- */
-.cal-wrap .price-card {
-
-    margin:16px 0 20px 0;
-    padding: 24px 16px;
-    text-align: center;
-    background: #eef9fb;
-    border: 1px solid #d6eef2;
-    border-radius: 16px;
-}
-.cal-wrap .price-card img {
-    display: block;
-    width: 90px;
-    height: auto;
-    margin: 0 auto;
-}
-
+.cal-wrap .price-card {margin:16px 0 20px 0;padding: 24px 16px; text-align: center;background: #eef9fb;border: 1px solid #d6eef2;border-radius: 16px;}
+.cal-wrap .price-card img {display: block;width: 90px; height: auto;margin: 0 auto;}
 .cal-wrap .price-card .img-apt{background:url(../image/home/img_price_apt.png) 0 0 no-repeat;display: block;width:55px;height: 79px;margin: 0 auto;text-indent: -9999px;}
 .cal-wrap .price-card .img-villa{background:url(../image/home/img_price_villa.png) 0 0 no-repeat;display: block;width:67px;height: 79px;margin: 0 auto;text-indent: -9999px;}
 .cal-wrap .price-card .img-house{background:url(../image/home/img_price_house.png) 0 0 no-repeat;display: block;width:94px;height: 79px;margin: 0 auto;text-indent: -9999px;}
-
-
-
-
-
-
-
-.cal-wrap .price-card .desc {
-    margin-top: 12px;
-    font-size: 13px;
-    line-height: 1.5;
-    color: #333;
-    word-break: keep-all;
-}
-.cal-wrap .price-card .calculator-box {
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: 6px;
-    margin-top: 8px;
-}
-.cal-wrap .price-card .calculator-box .txt {
-    font-size: 20px;
-    font-weight: 500;
-    color: #222;
-}
-.cal-wrap .price-card .calculator-box .price {
-    font-size: 30px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #00a5b5;
-}
+.cal-wrap .price-card .desc {margin-top: 12px;font-size: 13px;line-height: 1.5;color: var(--black80);word-break: keep-all;}
+.cal-wrap .price-card .calculator-box {display: flex;justify-content: center;align-items: baseline;gap: 6px;margin-top: 8px;}
+.cal-wrap .price-card .calculator-box .txt {font-size: 20px;font-weight: 500;color: var(--black80);}
+.cal-wrap .price-card .calculator-box .price {font-size: 30px;font-weight: 700;line-height: 1.2; color: #00a5b5;}
 .cal-wrap .popup-body{padding:0 0 12px 0;}
 /* ---------- 안내 문구 ---------- */
-.cal-wrap .cal-result {
-    margin-top:0;
-}
-.cal-wrap .cal-result .result-text {
-    font-size: 15px;
-    font-weight: 700;
-    color: #00a5b5;
-}
-.cal-wrap .cal-result .result-subtxt {
-    margin-top: 8px;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #444;
-    word-break: keep-all;
-}
-
+.cal-wrap .cal-result {margin-top:0;}
+.cal-wrap .cal-result .result-text {font-size: 15px; font-weight: 700;color: #00a5b5;}
+.cal-wrap .cal-result .result-subtxt {margin-top: 8px;font-size: 13px;line-height: 1.6;color: var(--black80); word-break: keep-all;}
 /* ---------- 아코디언 (보험료 산출 가입기준) ---------- */
-.cal-wrap .accordion {
-    margin-top: 20px;
-    border: 1px solid #e5e8eb;
-    border-radius: 10px;
-    overflow: hidden;
-}
-.cal-wrap .accordion-btn {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    padding: 18px 16px;
-    border: 0;
-    background: #fff;
-    font-size: 14px;
-    font-weight: 600;
-    color: #222;
-    text-align: left;
-    cursor: pointer;
-}
-.cal-wrap .accordion-btn .arrow {
-    flex-shrink: 0;
-    width: 10px;
-    height: 10px;
-    margin: -4px 4px 0 12px;
-    border-right: 1.5px solid #999;
-    border-bottom: 1.5px solid #999;
-    transform: rotate(45deg);
-    transition: transform .25s, margin .25s;
-}
-.cal-wrap .accordion.is-open .accordion-btn .arrow {
-    margin-top: 4px;
-    transform: rotate(-135deg);
-}
-.cal-wrap .accordion-panel {
-    display: none;
-    padding-bottom:20px;
-}
-.cal-wrap .accordion-panel .box-basic-subtitle {
-    margin: 0 16px;
-    padding-top: 14px;
-    border-top: 1px solid #f0f2f4;
-    font-size: 13px;
-    font-weight: 600;
-    color: #333;
-}
-.cal-wrap .accordion-panel .inner {
-    padding: 8px 16px 18px;
-    max-height: 200px;
-    overflow-y:auto;
-}
-
-
+.cal-wrap .accordion {margin-top: 20px;border: 1px solid #e5e8eb;border-radius: 10px;overflow: hidden;}
+.cal-wrap .accordion-btn {display: flex;justify-content: space-between;align-items: center;width: 100%;padding: 18px 16px; border: 0;background: #fff;font-size: 14px;font-weight: 600;color: #222;text-align: left;cursor: pointer;}
+.cal-wrap .accordion-btn .arrow {flex-shrink: 0;width: 10px;height: 10px; margin: -4px 4px 0 12px;border-right: 1.5px solid #999;border-bottom: 1.5px solid #999;transform: rotate(45deg);transition: transform .25s, margin .25s;}
+.cal-wrap .accordion.is-open .accordion-btn .arrow {margin-top: 4px;transform: rotate(-135deg);}
+.cal-wrap .accordion-panel {display: none;padding-bottom:20px;}
+.cal-wrap .accordion-panel .box-basic-subtitle {margin: 0 16px;padding-top: 14px;border-top: 1px solid #f0f2f4; font-size: 13px;font-weight: 600; color: #333;}
+.cal-wrap .accordion-panel .inner {padding: 8px 16px 18px;max-height: 200px;overflow-y:auto;}
 /* ---------- 아코디언 아래 동의 박스 간격 ---------- */
-.cal-wrap .accordion + .box-basic {
-    margin-top: 20px;
-}
+.cal-wrap .accordion + .box-basic {margin-top: 20px;}
+

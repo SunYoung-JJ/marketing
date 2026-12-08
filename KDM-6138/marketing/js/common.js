@@ -1,44 +1,4 @@
 $(function () {
-    //input clear btn (함수가 정의된 경우에만 실행)
-    if (typeof textIputClear === "function") {
-        textIputClear(".text-input");
-        //textIputClear('.search-input');
-    }
-
-    //modal 열기 : data-popup-btn="팝업ID"
-    $(document).on("click", "[data-popup-btn]", function (e) {
-        e.preventDefault();
-        modal($(this).attr("data-popup-btn"), true);
-    });
-
-    //modal 닫기 : data-popup-close="팝업ID"
-    $(document).on("click", "[data-popup-close]", function (e) {
-        e.preventDefault();
-        modal($(this).attr("data-popup-close"), false);
-    });
-
-    //modal 닫기 : 닫기(X) 버튼
-    $(document).on("click", ".btn-pop-close", function (e) {
-        e.preventDefault();
-        modal($(this).closest(".modal-wrap").attr("id"), false);
-    });
-
-    //modal 닫기 : ESC 키
-    $(document).on("keydown", function (e) {
-        if (e.keyCode === 27) {
-            var $last = $(".modal-wrap.on, .form-panel.on").last();
-            if ($last.length) {
-                modal($last.attr("id"), false);
-            }
-        }
-    });
-
-    //모바일 메뉴(#gnbSub), 상담신청 바텀시트(#formPanel) 닫기 : 어두운 배경 클릭
-    $(document).on("click", "#gnbSub, #formPanel", function (e) {
-        if (e.target === this && $(this).hasClass("on")) {
-            modal(this.id, false);
-        }
-    });
 
     //tab : 탭 버튼(.tab-item) 클릭 → aria-controls 에 적힌 패널 보여주기
     // - .tab-list, .tab-list.tab-type02(안쪽 탭) 모두 동작
@@ -46,9 +6,10 @@ $(function () {
         var $this = $(this);
         var $panel = $("#" + $this.attr("aria-controls"));
 
-        //1. 클릭한 탭만 on (선택 탭만 Tab 키로 들어올 수 있게 tabindex 0, 나머지 -1)
-        $this.addClass("on").attr({ "aria-selected": "true", tabindex: "0" })
-            .siblings(".tab-item").removeClass("on").attr({ "aria-selected": "false", tabindex: "-1" });
+        //1. 클릭한 탭만 on (모든 탭에 Tab 키로 이동 가능, Enter/Space 로 선택)[S]1207
+        $this.addClass("on").attr("aria-selected", "true")
+            .siblings(".tab-item").removeClass("on").attr("aria-selected", "false");
+        //1. 클릭한 탭만 on (모든 탭에 Tab 키로 이동 가능, Enter/Space 로 선택)[E]1207
 
         //2. 같은 그룹의 패널만 숨기고, 연결된 패널 보이기 (바깥 탭 패널은 그대로)
         $panel.siblings(".tab-panel").removeClass("on").attr("hidden", "hidden");
@@ -64,26 +25,42 @@ $(function () {
     //tab : 처음 열릴 때 .on 탭의 패널 보이기
     $(".tab-item.on").trigger("click");
 
-    //tab-type03 (보험료예시 성별 탭) : 버튼 클릭 → aria-controls 에 적힌 .tab-panel 보이기
-    $(".tab-type03 [role='tab']").on("click", function () {
+    //tab-type03 (성별·나이·주택 유형 공통) : 클릭한 버튼 선택 + 연결된 내용 보이기 [S]12-07
+    $(".tab-type03 button").on("click", function () {
         var $this = $(this);
         var $panel = $("#" + $this.attr("aria-controls"));
+        var isTab = $this.is("[role='tab']");
+        var state = isTab ? "aria-selected" : "aria-pressed";
 
-        //1. 클릭한 탭만 선택 (선택 탭만 tabindex 0)
-        $this.addClass("on").attr({ "aria-selected": "true", tabindex: "0" })
-            .siblings("[role='tab']").removeClass("on").attr({ "aria-selected": "false", tabindex: "-1" });
+        //1. 클릭한 버튼만 선택
+        $this.attr(state, "true").siblings("button").attr(state, "false");
 
-        //2. 같은 그룹의 성별 패널만 숨기고, 연결된 패널 보이기
+        //1-1. role="tab" 이면 : on 클래스 + 선택 탭만 Tab 키로 들어올 수 있게 tabindex 0, 나머지 -1
+        if (isTab) {
+            $this.addClass("on").attr("tabindex", "0")
+                .siblings("[role='tab']").removeClass("on").attr("tabindex", "-1");
+        }
+
+        //2. aria-controls 가 있으면 : 연결된 패널만 보이기
         $panel.siblings(".tab-panel").removeClass("on").attr("hidden", "hidden");
         $panel.addClass("on").removeAttr("hidden");
-    });
 
-    //tab-type03 : 처음 열릴 때 aria-selected="true" 인 첫 탭의 패널 보이기
-    $(".tab-type03").each(function () {
-        var $tabs = $(this).find("[role='tab']");
-        var $first = $tabs.filter("[aria-selected='true']").first();
-        ($first.length ? $first : $tabs.first()).trigger("click");
+        //3. data-age, data-housing 이 있으면 : .panel-detail 에 넣음 → mo 에서 css 가 해당 열만 보여줌
+        $.each(["data-age", "data-housing"], function (i, name) {
+            if ($this.attr(name)) {
+                $this.closest(".panel-detail").attr(name, $this.attr(name));
+            }
+        });
     });
+    //tab-type03 (성별·나이·주택 유형 공통) : 클릭한 버튼 선택 + 연결된 내용 보이기 [E]12-07
+
+    //tab-type03 : 처음 열릴 때 선택된 버튼(없으면 첫 번째) 적용 [S]12-07
+    $(".tab-type03").each(function () {
+        var $btns = $(this).find("button");
+        var $first = $btns.filter("[aria-selected='true'], [aria-pressed='true']").first();
+        ($first.length ? $first : $btns.first()).trigger("click");
+    });
+    //tab-type03 : 처음 열릴 때 선택된 버튼(없으면 첫 번째) 적용 [E]12-07
 
     //tab 키보드 : 탭 목록(role="tablist") 안에서 ←/→ 이전·다음 탭, Home/End 처음·마지막 탭으로 이동 + 선택
     $("[role='tablist']").on("keydown", "[role='tab']", function (e) {
@@ -107,6 +84,15 @@ $(function () {
         e.preventDefault();
     });
 
+    //accordion : 버튼 클릭 → 패널 펼치기/접기 [S]12-07
+    $(".accordion-btn").on("click", function () {
+        var $acc = $(this).closest(".accordion").toggleClass("is-open");
+
+        $(this).attr("aria-expanded", $acc.hasClass("is-open"));
+        $(this).next(".accordion-panel").stop(true, true).slideToggle(300);
+    });
+    //accordion : 버튼 클릭 → 패널 펼치기/접기 [E]12-07
+
     //tab-age (보험료예시 나이 버튼, mo 전용) : 선택한 나이를 .panel-detail[data-age] 에 넣음 → css 가 해당 나이 열만 보여줌
     $(".tab-age button").on("click", function () {
         var $this = $(this);
@@ -126,7 +112,7 @@ $(function () {
     //products-item-banner (상품특징 카드) : mo(768px 이하)에서만 Swiper 슬라이드, PC 는 해제
     // - 감싸는 .product-img-item 이 swiper-container, ul 이 swiper-wrapper, li 가 swiper-slide
     // - .no-swiper 가 붙은 배너는 제외 (암보험 SCR001 : mo 에서 세로 배치)
-            (function () {
+    (function () {
         var $banner = $(".products-item-banner").not(".no-swiper");
         var bannerSwipers = [];
 
@@ -143,13 +129,13 @@ $(function () {
                 $ul.addClass("swiper-wrapper").children("li").addClass("swiper-slide");
 
                 bannerSwipers.push(new Swiper($box[0], {
-                    slidesPerView: 1.6,        //카드 1.6장 보이게 (다음 카드가 살짝 보임) : 폭은 Swiper 가 계산
+                    slidesPerView: 1.6,      //카드 1.6장 보이게 (다음 카드가 살짝 보임) : 폭은 Swiper 가 계산
                     spaceBetween: 24,
                     centeredSlides: true,
-                    slidesOffsetBefore:0,
+                    slidesOffsetBefore: 0,
                     slidesOffsetAfter: 16,
                     watchOverflow: true,
-                    observer: true,            //숨겨진 탭 패널이 열릴 때 크기 다시 계산
+                    observer: true,          //숨겨진 탭 패널이 열릴 때 크기 다시 계산
                     observeParents: true,
                     loop: true,
                     loopedSlides: 2,
@@ -209,14 +195,6 @@ $(function () {
         }
     });
 
-    //input focus
-    $(".text-input > input").on("focus", function () {
-        $(this).parents(".input-area").addClass("focus");
-    });
-    $(".text-input > input").on("focusout", function () {
-        $(this).parents(".input-area").removeClass("focus");
-    });
-
     //scroll top (.btn-scroll-top) : 300px 이상 스크롤하면 보이기, 클릭하면 맨 위로 부드럽게 이동
     (function () {
         var $btn = $(".btn-scroll-top");
@@ -239,6 +217,31 @@ $(function () {
         topCheck();
         $(window).on("scroll", topCheck);
     })();
+    //[S] 1208 form-open-bar-pc (PC 하단 고정 상담신청) : 500px 이상 스크롤하면 보이기, 버튼 클릭하면 상담신청 폼으로 이동
+    (function () {
+        var $bar = $(".form-open-bar-pc");
+        if (!$bar.length) {
+            return;
+        }
+
+        function barCheck() {
+            $bar.toggleClass("on", $(window).scrollTop() >= 500);
+        }
+
+        $bar.on("click", "button", function () {
+            var $form = $("#formPanel");
+            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            $("html, body").stop().animate({ scrollTop: $form.offset().top - 20 }, reduce ? 0 : 400)
+                .promise().done(function () {
+                $form.find("input").first().focus();
+            });
+        });
+
+        barCheck();
+        $(window).on("scroll", barCheck);
+    })();
+    //[E] 1208 form-open-bar-pc
 });
 
 //modal : modal("팝업ID", true) 열기, modal("팝업ID", false) 닫기
@@ -265,21 +268,3 @@ function modal(popId, isOpen) {
         }
     }
 }
-
-//공통 include : <div data-include="/marketing/KDM-6138/marketing/includes/footer.jsp"></div>
-// - Tomcat 에서는 JSP 실행 결과를, GitHub Pages 에서는 파일 원본을 받아 <% %> 태그를 지우고 넣음
-(function ($) {
-    $(function () {
-        $("[data-include]").each(function () {
-            var $el = $(this);
-            var xhr = new XMLHttpRequest();
-            xhr.open("GET", $el.attr("data-include"), true);
-            xhr.overrideMimeType("text/html; charset=utf-8");
-            xhr.onload = function () {
-                if (xhr.status < 200 || xhr.status >= 300) return;
-                $el.html(xhr.responseText.replace(/<%[\s\S]*?%>/g, ""));
-            };
-            xhr.send();
-        });
-    });
-})(jQuery);
